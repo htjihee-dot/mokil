@@ -320,7 +320,7 @@ function startApp(){
           : (isParent ? '이름은 묻지 않습니다. 자녀 학번은 중복 응답 확인에만 쓰이며 응답 내용과 연결되지 않게 따로 보관됩니다. 응답은 익명으로 통계 처리됩니다.'
                       : '이름은 묻지 않습니다. 학번은 중복 응답 확인에만 쓰이며 응답 내용과 연결되지 않게 따로 보관됩니다. 응답은 익명으로 통계 처리됩니다.')}),
         el('li', {text:'작성 중인 응답은 이 기기에 자동으로 임시 저장됩니다.'}),
-        el('li', {text:'설문 기간: 11월 30일(월) ~ 12월 4일(금)'}, [ el('div', {style:'font-size:14px;color:var(--ink-3)', text:'※ 학생 설문 기간은 12월 10일(목)까지 연장 예정'}) ])
+        el('li', {text:'설문 기간: 11월 30일(월) ~ ' + (st.group === 'student' ? '12월 10일(목)' : '12월 4일(금)')})
       ])
     ]);
     app.appendChild(card);
@@ -329,11 +329,11 @@ function startApp(){
     var snoInput = null, snoHint = null, snoOk = false, blockedNo = null, blockedMsg = '';   // blockedNo: '이미 응답한 학번'으로 막힌 번호
     st.studentNo = null;
     if (g.askStudentNo){
-      snoInput = el('input', {class:'sno', type:'text', inputmode:'numeric', pattern:'[0-9]*', maxlength:'5', autocomplete:'off', placeholder:'31501', 'aria-label':'학번 5자리'});
+      snoInput = el('input', {class:'sno', type:'text', inputmode:'numeric', pattern:'[0-9]*', maxlength:'5', autocomplete:'off', placeholder:'31401', 'aria-label':'학번 5자리'});
       snoHint = el('div', {class:'snohint', 'aria-live':'polite'});
       app.appendChild(el('section', {class:'card'}, [
         el('h2', {text: isParent ? '자녀의 학번 5자리를 입력해 주세요' : '학번 5자리를 입력해 주세요'}),
-        el('p', {class:'muted', style:'margin:0', text:'예) 3학년 15반 1번 → 31501'}),
+        el('p', {class:'muted', style:'margin:0', text:'예) 3학년 14반 1번 → 31401'}),
         isParent ? el('p', {class:'muted', style:'margin:6px 0 0', text:'자녀가 둘 이상인 가정은 자녀 1명당 1회씩, 자녀의 학번마다 응답하실 수 있습니다.'}) : null,
         snoInput, snoHint,
         el('div', {class:'privacy'}, [ el('span', {text:'🔒'}), el('div', {text: isParent
