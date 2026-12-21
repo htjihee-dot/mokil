@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026학년도 2학기 수행평가 실시 현황(안내 및 실제 실시 시기) 캘린더 *내부 공유용</title>
+<meta name="claude:search" content="교사들이 과목·학년·반과 수행평가 안내 기간, 실시 기간을 입력하면 학년별 달력에 함께 보이는 학교 내부 공유용 수행평가 현황 캘린더입니다. 반별·주별 현황표로 한 반에 수행평가가 몰린 주를 찾고, 과목별 안내 시기와 입력 현황을 확인합니다. 학사 일정표, 수행평가 일정 조사표와 비슷합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;
+  --bg:#f4f3ee;--card:#fff;--ink:#1c2230;--sub:#5b6272;--line:#e2e0d7;--soft:#efede6;--head:#faf9f5;
+  --n:#2a63c9;--n-bg:#e8effc;--n-ink:#1b468f;
+  --x:#c4521d;--x-bg:#fbe5d8;--x-ink:#7f300c;
+  --warn:#c33434;--warn-bg:#fbe1df;--mid:#8f5c06;--mid-bg:#fbefd6;--hol:#c33434;
+  --gold:#fff6dd;--gold-line:#ecd497;--gold-ink:#6d4c08;--r:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--n);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 20px 90px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;min-height:40px}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#353c4c}
+.btn.big{font-size:16px;padding:12px 20px;min-height:48px}
+.btn.danger{color:var(--warn);border-color:#ecc4c0}
+.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px;min-height:32px}
+.empty{color:var(--sub);text-align:center;padding:28px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.meta{font-size:13px;color:var(--sub);font-weight:600}
+.top h1{font-size:clamp(21px,2.6vw,30px);line-height:1.22;margin:4px 0 0;letter-spacing:-.025em}
+.top h1 .h1b{font-weight:600;color:#3d4454}
+.internal{display:inline-block;margin-left:6px;vertical-align:3px;font-size:13px;font-weight:800;color:var(--warn);border:1.5px solid var(--warn);border-radius:6px;padding:0 7px;letter-spacing:0}
+.acts{display:flex;gap:8px;align-items:center}
+.banner{background:var(--mid-bg);border:1px solid #efd9a8;color:#6d4c08;border-radius:10px;padding:9px 14px;font-size:13.5px;margin-bottom:12px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-bottom:14px}
+.rule{background:var(--gold);border:1px solid var(--gold-line);border-radius:10px;padding:10px 14px;font-size:14px;color:#3b2c06}
+.rule b.k{display:block;font-size:12.5px;color:var(--gold-ink);margin-bottom:1px}
+.rule u{text-decoration:none;box-shadow:inset 0 -6px 0 #f6dd96;font-weight:700}
+</style>
+  <header class="top">
+    <div>
+      <div class="meta"><span id="schoolName"></span> · 2026. 8. 12. ~ 12. 31. · <span id="countInfo">불러오는 중…</span></div>
+      <h1>2026학년도 2학기 수행평가 실시 현황<span class="h1b">(안내 및 실제 실시 시기) 캘린더</span><span class="internal">*내부 공유용</span></h1>
+    </div>
+    <div class="acts">
+      <button class="btn" id="btnRefresh" title="다른 선생님이 입력한 내용 새로 불러오기">새로고침</button>
+      <button class="btn primary big" id="btnAdd">+ 수행평가 입력</button>
+    </div>
+  </header>
+  <div class="banner" id="demoBanner" style="display:none">지금은 <b>데모 모드</b>입니다. 예시 데이터가 들어 있고, 입력한 내용은 이 기기에만 임시로 남습니다. 공유 저장은 Apps Script 주소를 연결한 뒤에 됩니다.</div>
+  <div class="banner" id="deadlineBanner" style="display:none"></div>
+  <div class="rules">
+    <div class="rule"><b class="k">입력 대상</b>학년말 생활기록부 <u>교과 성적에 반영되는(점수화되는) 수행평가만</u> 기록합니다.</div>
+    <div class="rule"><b class="k">기간 기록 방법</b>시작일은 맡은 반 중 <u>가장 먼저 실시한 반</u>, 종료일은 <u>가장 늦게 끝낸 반</u> 기준입니다.</div>
+  </div>
+
+<style>
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;max-width:760px}
+.grades button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;text-align:left}
+.grades button .gn{display:block;font-weight:800;font-size:18px}
+.grades button .gs{display:block;font-size:12.5px;color:var(--sub);font-weight:600}
+.grades button .gs b{color:var(--warn)}
+.grades button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grades button.on .gs{color:#c9cdd6}
+.grades button.on .gs b{color:#ffb4a8}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:11px 14px;font-weight:700;font-size:15px;color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--x)}
+.tabs .cnt{display:inline-block;background:var(--soft);border-radius:999px;font-size:12px;padding:0 7px;margin-left:4px}
+.cpills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.cpills button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-width:46px;min-height:36px}
+.cpills button.on{background:var(--x);color:#fff;border-color:var(--x)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.filters select{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 10px;font-size:14px;min-height:38px}
+.legend{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--sub);margin-left:auto;flex-wrap:wrap}
+.lg{display:inline-block;width:22px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.lg.ex{background:#4b3591}.lg.x{background:var(--x)}.lg.n{background:#fff;border:1.5px dashed var(--n)}.lg.w{background:var(--warn-bg);border:1px solid var(--warn)}
+</style>
+  <div class="grades" id="grades"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="cal">달력</button>
+    <button data-tab="mx">반별 현황표</button>
+    <button data-tab="ana">실태 분석</button>
+    <button data-tab="list">전체 목록</button>
+    <button data-tab="mine">내 입력<span class="cnt" id="mineCnt">0</span></button>
+  </nav>
+  <div class="cpills" id="cpills"></div>
+  <div class="filters" id="filters">
+    <select id="fSubject" aria-label="과목"></select>
+    <select id="fType" aria-label="표시 종류"><option value="">안내+실시</option><option value="x">실시만</option><option value="n">안내만</option></select>
+    <div class="legend" id="legend">
+      <span><i class="lg ex"></i>정기시험</span>
+      <span><i class="lg x"></i>실시 기간</span>
+      <span><i class="lg n"></i>안내 기간</span>
+      <span><i class="lg w"></i>한 반에 겹친 과목 수</span>
+    </div>
+  </div>
+
+<style>
+.mnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mnav h2{margin:0;font-size:21px;letter-spacing:-.02em}
+.months{display:flex;gap:6px;flex-wrap:wrap}
+.months button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px}
+.months button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal{--cols:repeat(5,minmax(0,1fr)) minmax(0,.5fr) minmax(0,.5fr) minmax(0,.62fr);--top:30px;--row:22px;--gap:3px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cal .head,.wdays,.wbars{display:grid;grid-template-columns:var(--cols)}
+.cal .head div{padding:8px 10px;font-size:13px;font-weight:800;color:var(--sub);border-bottom:1px solid var(--line);background:var(--head)}
+.cal .head div:nth-child(6){color:#3866b0}.cal .head div:nth-child(7){color:var(--hol)}
+.cal .head div:nth-child(8){text-align:center;border-left:2px solid var(--line)}
+.week{position:relative}
+.cell{min-height:max(112px,calc(var(--top) + var(--lanes,0) * (var(--row) + var(--gap)) + 8px));border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 7px 8px;position:relative;cursor:pointer}
+.cell:hover{background:#fbfaf6}
+.cell.out{background:repeating-linear-gradient(135deg,#f7f6f1,#f7f6f1 6px,#f1f0e9 6px,#f1f0e9 12px);cursor:default}
+.cell.wk{background:#fbfaf7}
+.cell.hol{background:#fdf6f5}
+.dn{font-size:14px;font-weight:800}
+.cell.today .dn{background:var(--ink);color:#fff;border-radius:999px;padding:1px 7px}
+.cell.sat .dn{color:#3866b0}.cell.sun .dn,.cell.hol .dn{color:var(--hol)}
+.hname{font-size:11px;color:var(--hol);margin-left:4px;font-weight:700}
+.load{position:absolute;top:6px;right:6px;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px}
+.load.l2{background:var(--mid-bg);color:var(--mid)}
+.load.l3{background:var(--warn-bg);color:var(--warn)}
+.wsum{border-bottom:1px solid var(--line);border-left:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:var(--head);padding:4px}
+.wsum b{font-size:24px;line-height:1.1;font-weight:800}
+.wsum .wl{font-size:11px;color:var(--sub);font-weight:700}
+.wsum.l1 b{color:var(--ink)}
+.wsum.l2{background:var(--mid-bg)}.wsum.l2 b{color:var(--mid)}
+.wsum.l3{background:var(--warn-bg)}.wsum.l3 b{color:var(--warn)}
+.wsum.l0 b{color:#c4c2b8}
+.wsum.na{cursor:default}
+.wbars{position:absolute;left:0;right:0;top:var(--top);grid-auto-rows:var(--row);row-gap:var(--gap);pointer-events:none}
+.ev{pointer-events:auto;cursor:pointer;margin:0 4px;border-radius:5px;font-size:12.5px;font-weight:600;line-height:calc(var(--row) - 2px);padding:0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
+.ev.x{background:var(--x);color:#fff;border-color:var(--x)}
+.ev.n{background:#fff;color:var(--n-ink);border:1.5px dashed var(--n)}
+.ev.ex{background:repeating-linear-gradient(135deg,#4b3591,#4b3591 8px,#5a43a3 8px,#5a43a3 16px);color:#fff;border-color:#4b3591;font-weight:800}
+.cell.exam{background:#f1edfa}
+.ev.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.ev.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.ev:hover{filter:brightness(.93)}
+.ev .tt{font-weight:500;opacity:.85}
+.more2{pointer-events:auto;cursor:pointer;font-size:12px;color:var(--sub);font-weight:800;padding-left:8px;line-height:var(--row)}
+</style>
+  <section id="v-cal">
+    <div class="mnav"><h2 id="monthTitle"></h2><div class="months" id="months"></div></div>
+    <div class="cal">
+      <div class="head"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div><div>주간</div></div>
+      <div id="grid"></div>
+    </div>
+  </section>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.panel h2{font-size:18px;margin:0 0 4px;letter-spacing:-.02em}
+.panel .desc{color:var(--sub);font-size:13.5px;margin:0 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:700;font-size:14px;color:var(--sub);min-height:38px}
+.seg button.on{background:var(--ink);color:#fff}
+.scroll{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--sub);font-weight:800;background:var(--head);position:sticky;top:0;z-index:1}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.heat td.h0{color:#c9c7bd}
+.heat td.h1{background:#fdf1e9}
+.heat td.h2{background:#f7d4bd;font-weight:700}
+.heat td.h3{background:#ec9a6f;font-weight:800;color:#4a1702}
+.heat td.h4{background:#c4521d;font-weight:800;color:#fff}
+.mx th,.mx td{padding:6px 3px;font-size:12.5px;min-width:38px;text-align:center;border-bottom:1px solid #f0efe9}
+.mx thead th{line-height:1.25}
+.mx thead th small{font-weight:600}
+.mx thead tr:nth-child(2) th{top:27px}
+.mx th.cn{position:sticky;left:0;z-index:2;background:var(--head);text-align:left;padding-left:10px;min-width:62px;white-space:nowrap}
+.mx thead th.cn{z-index:3}
+.mx .wsep{border-left:2px solid var(--line)}
+.mx th.now{background:var(--ink);color:#fff}
+.mx th.exm{background:#4b3591;color:#fff}
+.mx td.exd{background-image:repeating-linear-gradient(135deg,rgba(75,53,145,.16) 0 4px,transparent 4px 8px)}
+.exb{background:#f1edfa;border:1.5px solid #4b3591;color:#2f2160;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:700;margin-bottom:12px}
+.rel{font-weight:700;border-radius:6px;padding:1px 7px;font-size:12.5px;white-space:nowrap}
+.rel.in{background:#4b3591;color:#fff}.rel.near{background:var(--warn-bg);color:var(--warn)}.rel.ok{background:var(--soft);color:var(--sub)}
+.keybox{max-width:560px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.mx td{cursor:pointer}
+.mx td.hot{outline:2px solid var(--warn);outline-offset:-3px}
+.mx td.smr{text-align:right;padding-right:10px;color:var(--sub);white-space:nowrap;cursor:default;background:var(--head);font-size:12.5px}
+.mx tr.sel th.cn{background:var(--x);color:#fff}
+.mx tr.sel td{border-top:2px solid var(--x);border-bottom:2px solid var(--x)}
+.mxsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mxsum span{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:13.5px}
+.mxsum b{color:var(--warn);font-size:16px}
+</style>
+  <section id="v-mx" style="display:none">
+    <div class="panel">
+      <div class="mnav">
+        <h2 id="mxTitle"></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <div class="months" id="mxMonths"></div>
+          <div class="seg" id="mxUnit"><button data-u="week">주별(학기 전체)</button><button data-u="day">일별(월)</button></div>
+        </div>
+      </div>
+      <p class="desc" id="mxDesc"></p>
+      <div class="mxsum" id="mxSum"></div>
+      <div id="mxBody"></div>
+    </div>
+  </section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--sub);font-weight:700}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.kpi .s{font-size:12.5px;color:var(--sub)}
+.subs{display:flex;flex-wrap:wrap;gap:6px}
+.subs span{border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:700}
+.subs .in{background:#e6f2ea;color:#1e6136}
+.subs .no{background:var(--soft);color:var(--sub);border:1px dashed #cfccc1}
+.pct{display:inline-block;min-width:42px}
+.pbar{display:inline-block;height:7px;background:var(--n);border-radius:4px;vertical-align:middle;margin-left:4px;opacity:.7}
+</style>
+  <section id="v-ana" style="display:none"></section>
+
+  <section id="v-list" style="display:none">
+    <div class="panel">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <input id="q" type="search" placeholder="평가명·교사명·과목 검색" style="border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-width:220px;font-size:15px">
+        <span style="margin-left:auto"></span>
+        <button class="btn sm" id="btnCsv">CSV 내려받기</button>
+      </div>
+      <div class="scroll"><table class="tbl" id="listTbl"></table></div>
+    </div>
+  </section>
+
+  <section id="v-mine" style="display:none"></section>
+</div>
+
+<style>
+.fab{display:none}
+.scrim{position:fixed;inset:0;background:rgba(20,22,30,.45);display:none;z-index:40}
+.scrim.on{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,96vw);max-height:94vh;overflow:auto;background:var(--card);border-radius:16px;z-index:50;display:none;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.modal.on{display:block}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:3}
+.mh h3{margin:0;font-size:18px}
+.xbtn{border:0;background:none;font-size:24px;line-height:1;color:var(--sub);padding:6px 10px;min-height:40px}
+.mb{padding:16px 20px}
+.mf{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:12px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card);z-index:3}
+.guide{background:var(--gold);border:1.5px solid var(--gold-line);border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#3b2c06}
+.guide .gh{font-weight:800;font-size:15px;color:var(--gold-ink);margin-bottom:4px}
+.guide ol{margin:0;padding-left:20px;font-size:14.5px}
+.guide li{margin:3px 0}
+.guide u{text-decoration:none;box-shadow:inset 0 -7px 0 #f6dd96;font-weight:800}
+.fs{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.fs.n{border-left:5px solid var(--n)}.fs.x{border-left:5px solid var(--x)}
+.fsh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800;font-size:15.5px;margin-bottom:10px}
+.fsh .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px}
+.fs.n .fsh .no{background:var(--n)}.fs.x .fsh .no{background:var(--x)}
+.fsh .opt{font-weight:500;font-size:12.5px;color:var(--sub)}
+.fg{margin-bottom:12px}
+.fg:last-child{margin-bottom:0}
+.fg>label,.fg>.lb{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px}
+.hint{font-weight:500;color:var(--sub);font-size:12.5px;margin-left:4px}
+.fg input[type=text],.fg input[type=date],.fg input[type=password],.fg select,.fg textarea{width:100%;border:1px solid #d6d3c8;border-radius:9px;padding:10px 11px;font-size:16px;background:#fff;min-height:44px}
+.fg textarea{min-height:56px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills label{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #d6d3c8;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;user-select:none;background:#fff;min-height:38px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills label:focus-within{outline:2px solid var(--n);outline-offset:2px}
+.pills.cls label{min-width:52px}
+.pills.typ label{padding:10px 16px;font-size:15px}
+.rulebox{background:#fff3ec;border:2px solid var(--x);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.rulebox .rt{font-weight:800;color:var(--x-ink);font-size:15px;margin-bottom:6px}
+.rulebox .rr{display:flex;gap:10px;align-items:baseline;font-size:14.5px;margin:4px 0}
+.rulebox .rk{flex:none;font-weight:800;color:#fff;background:var(--x);border-radius:6px;padding:0 8px;font-size:13px}
+.rulebox .rx{font-size:13px;color:#6b3a20;margin-top:6px;padding-top:6px;border-top:1px dashed #e8b597}
+.sess{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.sess:first-child{border-top:0;padding-top:0;margin-top:0}
+.sl{font-weight:800;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.sl .rm{border:0;background:none;color:var(--warn);font-size:13px;font-weight:700;padding:2px 6px}
+.pvw{margin-top:6px;min-height:1.2em}
+.pv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;display:inline-block}
+.pv.ok{background:#e6f2ea;color:#1e6136}
+.pv.bad{background:var(--warn-bg);color:var(--warn)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;margin-top:8px;cursor:pointer}
+.chk input{width:18px;height:18px}
+.err{color:var(--warn);font-size:13.5px;font-weight:600;margin-top:6px;min-height:1em}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100vw);background:var(--card);z-index:50;transform:translateX(105%);transition:transform .2s ease;overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+.db{padding:14px 18px}
+.ecard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.ecard .t{font-weight:800;font-size:15px}
+.ecard .m{font-size:13.5px;color:var(--sub)}
+.ecard .acts2{margin-top:8px;display:flex;gap:6px}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:5px}
+.tag.n{background:#fff;color:var(--n-ink);border:1.5px dashed var(--n)}.tag.x{background:var(--x);color:#fff}
+.ov{background:var(--warn-bg);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.ov b{color:var(--warn)}
+.snack{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:10px 12px 10px 18px;border-radius:12px;font-size:14px;z-index:60;display:flex;gap:12px;align-items:center;transition:transform .2s;max-width:94vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.snack{visibility:hidden}
+.snack.on{transform:translate(-50%,0);visibility:visible}
+.snack .btn{background:#fff;color:var(--ink);border-color:#fff}
+@media (max-width:760px){
+  .wrap{padding:14px 10px 96px}
+  .top .acts .btn.primary{display:none}
+  .fab{display:block;position:fixed;right:14px;bottom:16px;z-index:30;border-radius:999px;padding:14px 20px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .grades button{padding:9px 10px}
+  .grades button .gn{font-size:16px}
+  .legend{margin-left:0}
+  .cal{--cols:repeat(5,minmax(0,1fr)) minmax(0,.4fr) minmax(0,.4fr) minmax(0,.55fr);--top:24px;--row:16px;--gap:2px}
+  .cal .head div{padding:6px 3px;font-size:12px;text-align:center}
+  .cell{min-height:max(72px,calc(var(--top) + var(--lanes,0) * (var(--row) + var(--gap)) + 6px));padding:4px 3px 5px}
+  .dn{font-size:12px}
+  .hname{display:none}
+  .load{font-size:10px;padding:0 3px;top:4px;right:2px}
+  .load .lt{display:none}
+  .wsum b{font-size:17px}
+  .wsum .wl{display:none}
+  .ev{font-size:10.5px;padding:0 3px;margin:0 2px}
+  .ev .cls,.ev .tt{display:none}
+  .more2{font-size:10px;padding-left:3px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .modal{width:100vw;max-height:100vh;height:100%;border-radius:0;top:0;left:0;transform:none}
+  .mnav h2{font-size:18px}
+}
+@media print{.tabs,.filters,.acts,.fab,.banner,.cpills,.grades,.months,.seg{display:none!important}}
+</style>
+<button class="btn primary fab" id="fab">+ 입력</button>
+<div class="scrim" id="scrim"></div>
+
+<!-- 입력/수정 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mh"><h3 id="mTitle">수행평가 입력</h3><button class="xbtn" data-close aria-label="닫기">×</button></div>
+  <div class="mb">
+    <div class="guide">
+      <div class="gh">입력 전에 확인해 주세요</div>
+      <ol>
+        <li>학년말 생활기록부 <u>교과 성적에 반영되는(점수화되는) 수행평가만</u> 입력합니다.</li>
+        <li>기간은 맡은 반 중 <u>가장 먼저 실시한 반</u>을 시작일로, <u>가장 늦게 끝낸 반</u>을 종료일로 적습니다.</li>
+      </ol>
+    </div>
+
+    <div class="fs">
+      <div class="fsh"><span class="no">1</span>기본 정보 <span class="opt" id="prefillNote"></span></div>
+      <div class="row2">
+        <div class="fg"><label for="iSubject">과목 *</label><select id="iSubject"></select>
+          <input type="text" id="iSubjectEtc" placeholder="과목명 직접 입력" style="display:none;margin-top:6px"></div>
+        <div class="fg"><label for="iTeacher">교사명 <span class="hint">(선택)</span></label><input type="text" id="iTeacher" maxlength="20" placeholder="예: 홍길동"></div>
+      </div>
+      <div class="fg"><span class="lb">학년 *</span><div class="pills" id="iGrade"></div></div>
+      <div class="fg"><span class="lb">들어가는 반 * <span class="hint">같은 수행평가를 하는 반을 모두 선택</span></span>
+        <div class="pills cls" id="iClasses"></div></div>
+      <div class="fg"><label for="iTitle">수행평가명 *</label><input type="text" id="iTitle" maxlength="60" placeholder="예: 역사신문 만들기"></div>
+    </div>
+
+    <div class="fs">
+      <div class="fsh"><span class="no">2</span>수행평가 유형 *</div>
+      <div class="pills typ" id="iType"></div>
+    </div>
+
+    <div class="fs n">
+      <div class="fsh"><span class="no">3</span>수행평가 안내 기간 <span class="opt">맡은 반 중 가장 먼저 안내한 날 ~ 가장 늦게 안내한 날</span></div>
+      <div class="row2">
+        <div class="fg"><label for="iNs">시작일</label><input type="date" id="iNs"></div>
+        <div class="fg"><label for="iNe">종료일 <span class="hint">하루면 비워 두세요</span></label><input type="date" id="iNe"></div>
+      </div>
+      <div class="pvw" id="pvN"></div>
+      <div class="fg" style="margin-top:12px"><span class="lb">안내 방법 <span class="hint">(선택) 해당하는 것 모두</span></span><div class="pills" id="iMethods"></div></div>
+    </div>
+
+    <div class="fs x">
+      <div class="fsh"><span class="no">4</span>수행평가 실시 기간</div>
+      <div class="rulebox">
+        <div class="rt">실시 기간은 이렇게 적어 주세요</div>
+        <div class="rr"><span class="rk">시작일</span><span>맡은 반 중 <b>가장 먼저</b> 수행평가를 실시한 반의 날짜</span></div>
+        <div class="rr"><span class="rk">종료일</span><span>맡은 반 중 <b>가장 늦게</b> 수행평가를 끝낸 반의 날짜</span></div>
+        <div class="rx">예) 6반이 10/12(월)에 가장 먼저, 14반이 10/14(수)에 가장 늦게 실시 → 시작일 10/12, 종료일 10/14<span id="multiNote" style="display:none"><br>연속 과제는 차시마다 같은 방법으로 적습니다. 차시끼리 기간이 겹쳐도 괜찮습니다.</span></div>
+      </div>
+      <div id="sessBox"></div>
+      <button type="button" class="btn sm" id="addSess" style="display:none;margin-top:10px">+ 차시 추가</button>
+      <div class="hint" style="display:block;margin:8px 0 0">실시 일정을 아직 모르면 비워 두고 안내 기간만 저장해도 됩니다.</div>
+    </div>
+
+    <div class="fs">
+      <div class="fg"><label for="iMemo">메모 <span class="hint">(선택)</span></label><textarea id="iMemo" maxlength="300" placeholder="예: 반별로 1차시씩 순차 진행"></textarea></div>
+      <div class="fg"><label for="iPin" id="pinLabel">수정·삭제용 비밀번호 (숫자 4자리) *</label>
+        <input type="password" id="iPin" inputmode="numeric" maxlength="4" autocomplete="off" style="max-width:200px">
+        <label class="chk"><input type="checkbox" id="iRemember"> 이 기기에서 비밀번호 기억하기</label></div>
+    </div>
+    <div class="err" id="mErr" role="alert"></div>
+  </div>
+  <div class="mf">
+    <button class="btn danger" id="btnDel" style="display:none;margin-right:auto">삭제</button>
+    <button class="btn" data-close>취소</button>
+    <button class="btn primary big" id="btnSave">저장</button>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="상세 보기">
+  <div class="mh"><h3 id="dTitle"></h3><button class="xbtn" data-close aria-label="닫기">×</button></div>
+  <div class="db" id="dBody"></div>
+</aside>
+<div class="snack" id="snack" role="status"><span id="snackMsg"></span><button class="btn sm" id="snackBtn">같은 과목 이어서 입력</button></div>
+
+<script>
+{
+/* ===================== 설정 ===================== */
+// Apps Script 웹앱 배포 URL(…/exec)을 붙여 넣으세요. 비워 두면 데모 모드로 동작합니다.
+const API_URL = 'https://script.google.com/macros/s/AKfycbznW7qdH0l9bjKtNKBS-b_BZ7akdjfMLhgszM1hdQJGX96J2cuTlW76r8QiRRT8nwWc5Q/exec';
+const SCHOOL = '목일중학교';
+const RANGE_START = '2026-08-12';
+const RANGE_END   = '2026-12-31';
+// 학년별 학급 수
+const CLASS_COUNT = {1: 14, 2: 15, 3: 14};
+const SUBJECTS = ['국어','영어','수학','사회','역사','도덕','과학','기술·가정','정보','음악','미술','체육','한문','중국어','일본어','진로와 직업','보건','스포츠'];
+// 학년별로 2학기에 점수화 수행평가가 있는 과목 — '실태 분석 > 입력 현황'에서 아직 입력이 없는 과목을 찾는 데 씁니다. 실제와 다르면 고쳐 주세요.
+const GRADE_SUBJECTS = {
+  1: ['국어','영어','수학','사회','도덕','과학','기술·가정','정보','음악','미술','체육'],
+  2: ['국어','영어','수학','사회','역사','도덕','과학','기술·가정','음악','미술','체육'],
+  3: ['국어','영어','수학','사회','역사','도덕','과학','기술·가정','음악','미술','체육']
+};
+// 정기시험(학년별) — 달력과 실태 분석에 표시됩니다.
+const EXAMS = [
+  { name:'2학기 중간고사', grades:[1,2], s:'2026-10-06', e:'2026-10-07' },
+  { name:'2학기 기말고사', grades:[3],   s:'2026-10-27', e:'2026-10-29' },
+  { name:'2학기 기말고사', grades:[1,2], s:'2026-12-07', e:'2026-12-09' }
+];
+// 정기시험 전후 며칠(수업일) 이내 실시를 '가까움'으로 볼지
+const EXAM_NEAR = 5;
+// 입력 기한 — 예: '12월 24일(목)까지'. 비워 두면 표시하지 않습니다.
+const DEADLINE = '';
+// 한 반에 이 값 이상 과목이 겹치면 빨간색으로 표시(임시 기준 — 학교 기준이 정해지면 바꾸세요)
+const OVERLAP_ALERT = 3;
+const HOLIDAYS = {
+  '2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴',
+  '2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절'
+};
+const METHODS = ['수업 중 구두 안내','안내 자료·학습지 배부','PPT 등 화면 제시','온라인 플랫폼 게시','가정통신문·홈페이지'];
+const ETYPES = [{v:'once', t:'1회성 평가'}, {v:'multi', t:'2회 이상 연속되는 과제'}];
+/* ================================================ */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D = {
+  idx(s){ const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m-1,d)/864e5; },
+  iso(i){ const t = new Date(i*864e5); return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0'); },
+  dow(i){ return new Date(i*864e5).getUTCDay(); },
+  md(s){ if(!s) return ''; const [,m,d] = s.split('-'); return (+m)+'/'+(+d); },
+  wd(s){ return '일월화수목금토'[new Date(D.idx(s)*864e5).getUTCDay()]; }
+};
+const ko = (a,b) => a.localeCompare(b,'ko');
+const R0 = D.idx(RANGE_START), R1 = D.idx(RANGE_END);
+const todayIso = (() => { const t = new Date(Date.now() + 9*3600e3); return t.toISOString().slice(0,10); })();
+const isSchoolDay = i => { const w = D.dow(i); return w !== 0 && w !== 6 && !HOLIDAYS[D.iso(i)]; };
+const wsOf = i => i - (D.dow(i)+6)%7;
+const wdTxt = s => `${D.md(s)}(${D.wd(s)})`;
+
+let entries = [], loadMap = {}, weekMap = {};
+const state = { tab:'cal', month:8, grade:'1', cls:'', subject:'', type:'', q:'', mxUnit:'week' };
+let editing = null, lastSaved = null, pendingDate = '';
+
+/* ---------- 이 기기 설정(학년, 마지막 입력값, 내 입력 목록) ---------- */
+const PREF_KEY = 'assessCalPrefs_v2';
+let prefs = {};
+try{ prefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; }catch(e){ prefs = {}; }
+if(!prefs.profile || typeof prefs.profile !== 'object') prefs.profile = {};
+if(!prefs.profile.classesByGrade) prefs.profile.classesByGrade = {};
+if(!Array.isArray(prefs.myIds)) prefs.myIds = [];
+const savePrefs = () => { try{ localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }catch(e){} };
+if(['1','2','3'].includes(prefs.grade)) state.grade = prefs.grade;
+if(['week','day'].includes(prefs.mxUnit)) state.mxUnit = prefs.mxUnit;
+if(['cal','mx','ana','list','mine'].includes(prefs.tab)) state.tab = prefs.tab;
+
+/* ---------- 접속 코드(링크의 #k=… 부분) ---------- */
+const KEY = (() => { const m = location.hash.match(/k=([^&]+)/); let k = m ? decodeURIComponent(m[1]) : '';
+  try{ if(k) localStorage.setItem('assessCalKey', k); else k = localStorage.getItem('assessCalKey') || ''; }catch(e){} return k; })();
+
+/* ---------- 저장소 ---------- */
+const DEMO = !API_URL;
+const DEMO_KEY = 'assessCalDemo_v2';
+const demoStore = {
+  mem: null,
+  read(){ if(this.mem) return this.mem; try{ const s = localStorage.getItem(DEMO_KEY); this.mem = s ? JSON.parse(s) : null; }catch(e){ this.mem = null; } if(!this.mem){ this.mem = sampleData(); this.write(); } return this.mem; },
+  write(){ try{ localStorage.setItem(DEMO_KEY, JSON.stringify(this.mem)); }catch(e){} }
+};
+async function apiList(){
+  if(DEMO) return demoStore.read().map(({pin, ...r}) => r);
+  const r = await fetch(API_URL + '?action=list&k=' + encodeURIComponent(KEY) + '&t=' + Date.now());
+  const j = await r.json();
+  if(!j.ok){ const er = new Error(j.error || '불러오기 실패'); er.code = j.code; throw er; }
+  return j.entries;
+}
+async function apiPost(body){
+  if(DEMO){
+    const list = demoStore.read();
+    if(body.action === 'create'){
+      const now = new Date().toISOString(), id = 'd'+Date.now();
+      list.push({ ...body.entry, id, createdAt: now, updatedAt: now, pin: body.pin }); demoStore.write(); return { ok:true, id };
+    }
+    const i = list.findIndex(x => x.id === body.id);
+    if(i < 0) return { ok:false, error:'항목을 찾을 수 없습니다.' };
+    if(list[i].pin !== body.pin) return { ok:false, error:'비밀번호가 맞지 않습니다.' };
+    if(body.action === 'update') list[i] = { ...list[i], ...body.entry, updatedAt: new Date().toISOString() };
+    else if(body.action === 'delete') list.splice(i,1);
+    demoStore.write(); return { ok:true };
+  }
+  const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ ...body, k: KEY }) });
+  return r.json();
+}
+
+/* ---------- 도우미 ---------- */
+function fmtClasses(arr){
+  const a = [...arr].map(Number).sort((x,y)=>x-y); const out = []; let s = a[0], p = a[0];
+  for(let k=1;k<=a.length;k++){ const v = a[k]; if(v === p+1){ p = v; continue; } out.push(s===p ? ''+s : (p===s+1 ? s+','+p : s+'~'+p)); s = p = v; }
+  return out.join(',');
+}
+const per = (s,e) => s ? D.md(s)+(e&&e!==s ? '~'+D.md(e) : '') : '';
+const sessText = e => !e.sessions.length ? '' : (e.evalType==='multi' ? e.sessions.map((x,k)=>`${k+1}차시 ${per(x.s,x.e)}`).join(', ') : per(e.sessions[0].s, e.sessions[0].e));
+const typeLabel = e => e.evalType==='multi' ? `연속 과제(${e.sessions.length||'?'}차시)` : '1회성';
+const clsLabel = e => `${e.grade}학년 ${fmtClasses(e.classes)}반`;
+const isMine = e => prefs.myIds.includes(String(e.id));
+function passEntry(e, c = state.cls){
+  if(String(e.grade) !== state.grade) return false;
+  if(c && !e.classes.map(String).includes(String(c))) return false;
+  if(state.subject && e.subject !== state.subject) return false;
+  return true;
+}
+const subjOf = (set, subj = state.subject) => !set ? [] : [...set].filter(x => !subj || x === subj).sort(ko);
+const sz = (set, subj = state.subject) => subjOf(set, subj).length;
+function maxIn(map, g, c, subj = state.subject){
+  let n = 0, keys = [];
+  if(!map) return { n, keys };
+  for(const k in map){
+    const [kg, kc] = k.split('-');
+    if(g && kg !== String(g)) continue;
+    if(c && kc !== String(c)) continue;
+    const v = sz(map[k], subj);
+    if(v > n){ n = v; keys = [k]; } else if(v === n && v > 0) keys.push(k);
+  }
+  keys.sort((a,b)=>a.localeCompare(b, undefined, {numeric:true}));
+  return { n, keys };
+}
+const examsOf = g => EXAMS.filter(x => x.grades.includes(+g));
+const examOn = (i, g) => examsOf(g).find(x => i >= D.idx(x.s) && i <= D.idx(x.e));
+const exTxt = x => `${x.name} ${per(x.s, x.e)}`;
+function sdBetween(a, b){ let n = 0; for(let i = a+1; i < b; i++) if(isSchoolDay(i)) n++; return n; }
+function examRel(ss, g){
+  const si = D.idx(ss.s), se = D.idx(ss.e); let best = null;
+  for(const x of examsOf(g)){
+    const xs = D.idx(x.s), xe = D.idx(x.e); let r;
+    if(si <= xe && se >= xs) r = { kind:'in', d:-1, x };
+    else if(se < xs) r = { kind:'before', d: sdBetween(se, xs), x };
+    else r = { kind:'after', d: sdBetween(xe, si), x };
+    if(!best || r.d < best.d) best = r;
+  }
+  return best;
+}
+const relHtml = r => !r ? '<span class="rel ok">해당 시험 없음</span>' : r.kind === 'in' ? `<span class="rel in">시험 기간과 겹침</span>`
+  : `<span class="rel ${r.d <= EXAM_NEAR ? 'near' : 'ok'}">${r.kind==='before' ? `시험 ${r.d}수업일 전 종료` : `시험 끝나고 ${r.d}수업일 후 시작`}</span>`;
+const lvl = n => n >= OVERLAP_ALERT ? 3 : n >= 2 ? 2 : n ? 1 : 0;
+function buildLoad(){
+  loadMap = {}; weekMap = {};
+  for(const e of entries) for(const ss of e.sessions){
+    for(let i = Math.max(D.idx(ss.s), R0); i <= Math.min(D.idx(ss.e), R1); i++){
+      if(!isSchoolDay(i)) continue;
+      const m = loadMap[i] || (loadMap[i] = {}), w = weekMap[wsOf(i)] || (weekMap[wsOf(i)] = {});
+      for(const c of e.classes){ const k = e.grade+'-'+c; (m[k] || (m[k] = new Set())).add(e.subject); (w[k] || (w[k] = new Set())).add(e.subject); }
+    }
+  }
+}
+function toast(msg, withCont){
+  const s = $('#snack'); $('#snackMsg').textContent = msg; $('#snackBtn').style.display = withCont ? '' : 'none';
+  s.classList.add('on'); clearTimeout(s._h); s._h = setTimeout(() => s.classList.remove('on'), withCont ? 9000 : 2800);
+}
+
+/* ---------- 상단: 학년·반·과목 ---------- */
+function renderGrades(){
+  $('#grades').innerHTML = ['1','2','3'].map(g => {
+    const L = entries.filter(e => String(e.grade) === g);
+    let mx = 0; for(const ws in weekMap){ const r = maxIn(weekMap[ws], g, '', ''); if(r.n > mx) mx = r.n; }
+    return `<button data-g="${g}" class="${state.grade===g?'on':''}"><span class="gn">${g}학년</span><span class="gs">입력 ${L.length}건 · ${new Set(L.map(e=>e.subject)).size}과목 · 주간 최대 ${mx>=OVERLAP_ALERT?`<b>${mx}과목</b>`:mx+'과목'}</span></button>`;
+  }).join('');
+}
+function renderFilters(){
+  $('#cpills').innerHTML = `<button data-c="" class="${state.cls===''?'on':''}">${state.grade}학년 전체</button>` +
+    Array.from({length:CLASS_COUNT[state.grade]}, (_,k) => `<button data-c="${k+1}" class="${String(k+1)===state.cls?'on':''}">${k+1}반</button>`).join('');
+  const inGrade = entries.filter(e => String(e.grade) === state.grade).map(e => e.subject);
+  const subs = [...new Set([...inGrade, ...(GRADE_SUBJECTS[state.grade]||[])])].sort(ko);
+  if(state.subject && !subs.includes(state.subject)) subs.unshift(state.subject);
+  $('#fSubject').innerHTML = '<option value="">전체 과목</option>' + subs.map(s => `<option ${s===state.subject?'selected':''}>${esc(s)}</option>`).join('');
+}
+function renderMonths(sel){
+  $(sel).innerHTML = [8,9,10,11,12].map(m => `<button data-m="${m}" class="${state.month===m?'on':''}">${m}월</button>`).join('');
+}
+
+/* ---------- 달력 ---------- */
+function weekSegments(lo, hi){
+  const segs = [];
+  const add = (e, t, k, a, b) => {
+    let st = Math.max(a, lo), en = Math.min(b, hi);
+    while(st <= en && !isSchoolDay(st)) st++;
+    while(en >= st && !isSchoolDay(en)) en--;
+    if(st > en) return;
+    segs.push({ e, t, k, s:st, en, cl: a < lo, cr: b > hi });
+  };
+  for(const e of entries){
+    if(!passEntry(e)) continue;
+    if(state.type !== 'x' && e.noticeStart) add(e, 'n', null, D.idx(e.noticeStart), D.idx(e.noticeEnd || e.noticeStart));
+    if(state.type !== 'n') e.sessions.forEach((x,k) => add(e, 'x', k, D.idx(x.s), D.idx(x.e)));
+  }
+  segs.sort((p,q) => (p.t===q.t ? 0 : p.t==='x' ? -1 : 1) || p.s - q.s || (q.en-q.s) - (p.en-p.s) || ko(p.e.subject, q.e.subject));
+  const laneEnd = [];
+  for(const g of segs){ let L = laneEnd.findIndex(v => v < g.s); if(L < 0){ L = laneEnd.length; laneEnd.push(-Infinity); } laneEnd[L] = g.en; g.lane = L; }
+  return segs;
+}
+function renderCal(){
+  renderMonths('#months');
+  $('#monthTitle').textContent = `${state.grade}학년${state.cls ? ' '+state.cls+'반' : ''} · 2026년 ${state.month}월`;
+  const m = state.month, MAXL = 6;
+  const first = Date.UTC(2026, m-1, 1)/864e5, last = Date.UTC(2026, m, 0)/864e5;
+  const rows = [];
+  for(let ws = wsOf(first); ws <= last; ws += 7){
+    const lo = Math.max(ws, first, R0), hi = Math.min(ws+6, last, R1);
+    const segs = lo <= hi ? weekSegments(lo, hi) : [];
+    const hidden = [0,0,0,0,0,0,0];
+    let bars = '';
+    const exSegs = lo <= hi ? examsOf(state.grade).map(x => { let a = Math.max(D.idx(x.s), lo), b = Math.min(D.idx(x.e), hi); while(a <= b && !isSchoolDay(a)) a++; while(b >= a && !isSchoolDay(b)) b--; return a <= b ? { x, a, b } : null; }).filter(Boolean) : [];
+    const EL = exSegs.length ? 1 : 0;
+    exSegs.forEach(({x,a,b}) => { bars += `<div class="ev ex" data-day="${a}" title="${esc('정기시험 · '+exTxt(x))}" style="grid-column:${(D.dow(a)+6)%7+1}/${(D.dow(b)+6)%7+2};grid-row:1">정기시험 · ${esc(x.name)}</div>`; });
+    for(const g of segs){
+      const c1 = (D.dow(g.s)+6)%7 + 1, c2 = (D.dow(g.en)+6)%7 + 2;
+      if(g.lane >= MAXL){ for(let c=c1;c<c2;c++) hidden[c-1]++; continue; }
+      const e = g.e, sn = g.t==='x' && e.evalType==='multi' ? ` ${g.k+1}차` : '';
+      const range = g.t==='n' ? per(e.noticeStart, e.noticeEnd) : per(e.sessions[g.k].s, e.sessions[g.k].e);
+      const tip = `[${g.t==='n'?'안내':'실시'+sn}] ${e.subject} ${clsLabel(e)} · ${e.title} (${range})${e.teacher?' · '+e.teacher:''}`;
+      bars += `<div class="ev ${g.t}${g.cl?' cl':''}${g.cr?' cr':''}" data-day="${g.s}" title="${esc(tip)}" style="grid-column:${c1}/${c2};grid-row:${g.lane+1+EL}">${g.t==='n'?'안내 ':''}${esc(e.subject+sn)}<span class="cls"> ${esc(e.grade+'-'+fmtClasses(e.classes))}</span><span class="tt"> · ${esc(e.title)}</span></div>`;
+    }
+    hidden.forEach((n,c) => { if(n) bars += `<div class="more2" data-day="${ws+c}" style="grid-column:${c+1}/${c+2};grid-row:${MAXL+1+EL}">+${n}건 더 보기</div>`; });
+    const lanes = Math.min(segs.reduce((mx,g)=>Math.max(mx,g.lane+1),0), MAXL) + (hidden.some(Boolean) ? 1 : 0) + EL;
+    let cells = '';
+    for(let i = ws; i < ws+7; i++){
+      if(i < first || i > last){ cells += '<div class="cell out"></div>'; continue; }
+      const iso = D.iso(i), w = D.dow(i), inR = i >= R0 && i <= R1;
+      const cls = ['cell']; if(!inR) cls.push('out'); if(w===6) cls.push('sat','wk'); if(w===0) cls.push('sun','wk');
+      if(HOLIDAYS[iso]) cls.push('hol'); if(iso === todayIso) cls.push('today'); if(inR && examOn(i, state.grade)) cls.push('exam');
+      let inner = `<span class="dn">${+iso.slice(8)}</span>${HOLIDAYS[iso] ? `<span class="hname">${esc(HOLIDAYS[iso])}</span>` : ''}`;
+      if(inR && isSchoolDay(i) && state.type !== 'n'){
+        const L = maxIn(loadMap[i], state.grade, state.cls);
+        if(L.n >= 2) inner += `<span class="load l${lvl(L.n)}" title="이날 실시 기간이 걸쳐 있는 과목 수(한 반 기준 최대). 실제로 같은 날 평가했다는 뜻은 아닙니다.">${L.n}<span class="lt">과목 진행</span></span>`;
+      }
+      cells += `<div class="${cls.join(' ')}" ${inR ? `data-day="${i}"` : ''}>${inner}</div>`;
+    }
+    const inRangeWeek = ws + 4 >= R0 && ws <= R1;
+    if(inRangeWeek && state.type !== 'n'){
+      const W = maxIn(weekMap[ws], state.grade, state.cls);
+      const tip = W.n ? `이 주(${D.md(D.iso(ws))}~${D.md(D.iso(ws+4))}) 한 반에 실시가 걸친 과목 수 최대 ${W.n}\n` + W.keys.slice(0,5).map(k => `${k}반: ${subjOf(weekMap[ws][k]).join(', ')}`).join('\n') + (W.keys.length>5 ? `\n…외 ${W.keys.length-5}개 반` : '') : '이 주에는 실시 기간이 없습니다';
+      cells += `<div class="wsum l${lvl(W.n)}" data-week="${ws}" ${state.cls?`data-c="${state.cls}"`:''} title="${esc(tip)}"><span class="wl">${state.cls ? state.cls+'반' : '반별 최대'}</span><b>${W.n||'–'}</b><span class="wl">${W.n ? '과목' : ''}</span></div>`;
+    } else cells += '<div class="wsum na"></div>';
+    rows.push(`<div class="week" style="--lanes:${lanes}"><div class="wdays">${cells}</div><div class="wbars">${bars}</div></div>`);
+  }
+  $('#grid').innerHTML = rows.join('');
+}
+
+/* ---------- 반별 현황표 ---------- */
+function semesterWeeks(){ const out = []; for(let ws = wsOf(R0); ws <= R1; ws += 7) out.push(ws); return out; }
+function renderMatrix(){
+  const g = state.grade, nC = CLASS_COUNT[g] || 0, subjTxt = state.subject ? ` · ${esc(state.subject)}만` : '';
+  $$('#mxUnit button').forEach(b => b.classList.toggle('on', b.dataset.u === state.mxUnit));
+  $('#mxMonths').style.display = state.mxUnit === 'day' ? '' : 'none';
+  renderMonths('#mxMonths');
+  let head1 = '', head2 = '', rows = '', hotCls = 0, hotCells = 0, cols = [];
+  if(state.mxUnit === 'week'){
+    cols = semesterWeeks().map(ws => ({ key: ws, map: weekMap[ws], s: Math.max(ws,R0), e: Math.min(ws+4,R1) }));
+    $('#mxTitle').textContent = `${g}학년 반별·주별 실시 현황 (2학기 전체)`;
+    $('#mxDesc').innerHTML = `칸의 숫자는 <b>그 주(월~금)에 그 반에서 실시 기간이 걸친 과목 수</b>입니다${subjTxt}. ${OVERLAP_ALERT}과목 이상은 빨간 테두리, <b style="color:#4b3591">보라색</b> 머리칸과 빗금은 정기시험 주입니다. 칸을 누르면 그 반의 그 주 수행평가가 열립니다.`;
+    let prevM = 0, span = 0, mh = '';
+    cols.forEach((c,k) => { const mo = +D.iso(c.s).slice(5,7); if(mo !== prevM){ if(span) mh += `<th colspan="${span}" class="${k-span?'wsep':''}">${prevM}월</th>`; prevM = mo; span = 0; } span++; c.ms = span === 1 && k > 0; });
+    mh += `<th colspan="${span}" class="wsep">${prevM}월</th>`;
+    head1 = `<tr><th class="cn" rowspan="2">반</th>${mh}<th class="smr" rowspan="2">학기 요약</th></tr>`;
+    cols.forEach(c => { for(let i = c.key; i <= c.key+4; i++){ const x = examOn(i, g); if(x){ c.ex = x; break; } } });
+    head2 = '<tr>' + cols.map(c => { const now = todayIso >= D.iso(c.key) && todayIso <= D.iso(c.key+6); return `<th class="${c.ms?'wsep':''}${now?' now':''}${c.ex?' exm':''}" ${c.ex?`title="${esc('정기시험 · '+exTxt(c.ex))}"`:''}>${+D.iso(c.s).slice(8)}<br><small>~${+D.iso(c.e).slice(8)}</small></th>`; }).join('') + '</tr>';
+  } else {
+    const m = state.month, first = Date.UTC(2026, m-1, 1)/864e5, last = Date.UTC(2026, m, 0)/864e5;
+    for(let i = Math.max(first,R0); i <= Math.min(last,R1); i++) if(isSchoolDay(i)) cols.push({ key:i, map: loadMap[i], day:true });
+    cols.forEach((c,k) => { c.ms = k > 0 && wsOf(c.key) !== wsOf(cols[k-1].key); c.ex = examOn(c.key, g); });
+    $('#mxTitle').textContent = `${g}학년 ${m}월 반별·일별 실시 현황`;
+    $('#mxDesc').innerHTML = `칸의 숫자는 그날 그 반에서 <b>실시 기간이 걸쳐 있는 과목 수</b>입니다${subjTxt}. 기간을 「가장 먼저 시작한 반 ~ 가장 늦게 끝낸 반」으로 받기 때문에, 반별 실제 평가일보다 넓게 잡힙니다. 겹침 판단은 주별 보기를 기준으로 하는 것이 정확합니다. <b style="color:#4b3591">보라색</b> 머리칸과 빗금은 정기시험일입니다.`;
+    head1 = `<tr><th class="cn">반</th>${cols.map(c => { const iso = D.iso(c.key); return `<th class="${c.ms?'wsep':''}${iso===todayIso?' now':''}${c.ex?' exm':''}" ${c.ex?`title="${esc('정기시험 · '+exTxt(c.ex))}"`:''}>${+iso.slice(8)}<br><small>${c.ex?'시험':D.wd(iso)}</small></th>`; }).join('')}<th class="smr">이달 요약</th></tr>`;
+  }
+  for(let c = 1; c <= nC; c++){
+    let mx = 0, hot = 0; const subj = new Set(); let tds = '';
+    cols.forEach(col => {
+      const set = col.map?.[g+'-'+c], arr = subjOf(set), n = arr.length;
+      arr.forEach(x => subj.add(x)); if(n > mx) mx = n; if(n >= OVERLAP_ALERT) hot++;
+      const when = col.day ? wdTxt(D.iso(col.key)) : `${D.md(D.iso(col.s))}~${D.md(D.iso(col.e))}`;
+      tds += `<td class="h${Math.min(n,4)}${n>=OVERLAP_ALERT?' hot':''}${col.ms?' wsep':''}${col.ex?' exd':''}" ${col.day?`data-day="${col.key}"`:`data-week="${col.key}"`} data-c="${c}" title="${esc(`${g}-${c}반 ${when}: ${n ? arr.join(', ') : '실시 없음'}`)}">${n || '·'}</td>`;
+    });
+    if(hot){ hotCls++; hotCells += hot; }
+    rows += `<tr class="${String(c)===state.cls?'sel':''}"><th class="cn">${c}반</th>${tds}<td class="smr">${subj.size}과목 · 최대 <b style="color:${mx>=OVERLAP_ALERT?'var(--warn)':'inherit'}">${mx}</b> · ${OVERLAP_ALERT}과목↑ ${hot}${state.mxUnit==='week'?'주':'일'}</td></tr>`;
+  }
+  const unit = state.mxUnit === 'week' ? '주' : '일';
+  $('#mxSum').innerHTML = `<span>${OVERLAP_ALERT}과목 이상 겹친 ${unit}이 있는 반 <b>${hotCls}</b> / ${nC}개 반</span><span>해당 반×${unit} 칸 수 <b>${hotCells}</b></span>`;
+  $('#mxBody').innerHTML = cols.length ? `<div class="scroll"><table class="tbl heat mx"><thead>${head1}${head2}</thead><tbody>${rows}</tbody></table></div>` : '<div class="empty">이 달에는 집계할 수업일이 없습니다.</div>';
+}
+
+/* ---------- 상세(날짜·주) ---------- */
+function entryCard(e, tags){
+  return `<div class="ecard">
+    <div>${tags}<span class="t">${esc(e.subject)} · ${esc(e.title)}</span></div>
+    <div class="m">${esc(clsLabel(e))} · ${esc(typeLabel(e))}${e.teacher ? ' · '+esc(e.teacher) : ''}</div>
+    <div class="m">안내 ${e.noticeStart ? esc(per(e.noticeStart, e.noticeEnd)) : '미입력'} · 실시 ${e.sessions.length ? esc(sessText(e)) : '미입력'}</div>
+    ${e.methods?.length ? `<div class="m">안내 방법: ${e.methods.map(esc).join(', ')}</div>` : ''}
+    ${e.memo ? `<div class="m">메모: ${esc(e.memo)}</div>` : ''}
+    <div class="acts2"><button class="btn sm" data-edit="${esc(e.id)}">수정·삭제</button><button class="btn sm" data-dup="${esc(e.id)}">이 정보로 새로 입력</button></div>
+  </div>`;
+}
+function overList(map, c){
+  const g = state.grade;
+  const over = Object.entries(map || {}).filter(([k,s]) => sz(s) >= 2 && k.split('-')[0]===g && (!c || k.split('-')[1]===String(c)))
+    .sort((a,b) => sz(b[1]) - sz(a[1]) || a[0].localeCompare(b[0], undefined, {numeric:true}));
+  if(!over.length) return '';
+  return `<div class="ov"><b>실시가 겹친 반 ${over.length}개</b><br>` + over.slice(0,20).map(([k,s]) => `${k.replace('-','학년 ')}반: ${subjOf(s).map(esc).join(', ')} <b>(${sz(s)})</b>`).join('<br>') + (over.length>20 ? `<br>…외 ${over.length-20}개 반` : '') + '</div>';
+}
+function openDrawer(title, html){ $('#dTitle').textContent = title; $('#dBody').innerHTML = html; $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); }
+function openDay(i, c = state.cls){
+  const iso = D.iso(i);
+  const exD = examOn(i, state.grade);
+  let html = (exD ? `<div class="exb">정기시험 · ${esc(exTxt(exD))}</div>` : '') + (isSchoolDay(i) ? overList(loadMap[i], c) : '');
+  const ev = [];
+  if(isSchoolDay(i)) for(const e of entries){
+    if(!passEntry(e, c)) continue;
+    if(state.type !== 'x' && e.noticeStart && i >= D.idx(e.noticeStart) && i <= D.idx(e.noticeEnd||e.noticeStart)) ev.push({e, t:'n'});
+    if(state.type !== 'n') e.sessions.forEach((x,k) => { if(i >= D.idx(x.s) && i <= D.idx(x.e)) ev.push({e, t:'x', k}); });
+  }
+  ev.sort((a,b) => (a.t===b.t ? 0 : a.t==='x' ? -1 : 1) || ko(a.e.subject, b.e.subject));
+  html += ev.length ? ev.map(({e,t,k}) => entryCard(e, `<span class="tag ${t}">${t==='n'?'안내':'실시'+(e.evalType==='multi'?' '+(k+1)+'차시':'')}</span>`)).join('')
+    : `<div class="empty">${isSchoolDay(i) ? '이 날짜에 해당하는 수행평가가 없습니다.' : '주말·공휴일이라 수업일 집계에서 빠집니다.'}</div>`;
+  html += `<button class="btn primary" style="width:100%;margin-top:6px" data-add-on="${iso}">이 날짜로 새로 입력</button>`;
+  openDrawer(`${state.grade}학년${c ? ' '+c+'반' : ''} · ${+iso.slice(5,7)}월 ${+iso.slice(8)}일 (${D.wd(iso)})${HOLIDAYS[iso] ? ' · '+HOLIDAYS[iso] : ''}`, html);
+}
+function openWeek(ws, c = state.cls){
+  const a = Math.max(ws, R0), b = Math.min(ws+4, R1);
+  const exW = examsOf(state.grade).filter(x => D.idx(x.s) <= b && D.idx(x.e) >= a);
+  let html = exW.map(x => `<div class="exb">이 주 정기시험 · ${esc(exTxt(x))}</div>`).join('') + overList(weekMap[ws], c);
+  const cards = [];
+  for(const e of entries){
+    if(!passEntry(e, c)) continue;
+    const tags = [];
+    e.sessions.forEach((x,k) => { if(D.idx(x.s) <= b && D.idx(x.e) >= a) tags.push(`<span class="tag x">실시${e.evalType==='multi'?' '+(k+1)+'차시':''} ${esc(per(x.s,x.e))}</span>`); });
+    if(e.noticeStart && D.idx(e.noticeStart) <= b && D.idx(e.noticeEnd||e.noticeStart) >= a) tags.push(`<span class="tag n">안내 ${esc(per(e.noticeStart,e.noticeEnd))}</span>`);
+    if(tags.length) cards.push({ e, tags: tags.join(''), x: tags[0].includes('tag x') });
+  }
+  cards.sort((p,q) => (q.x - p.x) || ko(p.e.subject, q.e.subject));
+  html += cards.length ? cards.map(c2 => entryCard(c2.e, c2.tags + '<br>')).join('') : '<div class="empty">이 주에 해당하는 수행평가가 없습니다.</div>';
+  openDrawer(`${state.grade}학년${c ? ' '+c+'반' : ''} · ${D.md(D.iso(a))}~${D.md(D.iso(b))} 주`, html);
+}
+
+/* ---------- 실태 분석 ---------- */
+function renderAna(){
+  const g = state.grade, list = entries.filter(e => passEntry(e));
+  const avg = a => a.length ? a.reduce((p,c)=>p+c,0)/a.length : null;
+  let best = { n:0, ws:null, keys:[] }, hotCW = 0; const hotCls = new Set();
+  for(const ws in weekMap){
+    const L = maxIn(weekMap[ws], g, state.cls); if(L.n > best.n) best = { n:L.n, ws:+ws, keys:L.keys };
+    for(const k in weekMap[ws]){ const [kg,kc] = k.split('-'); if(kg!==g || (state.cls && kc!==state.cls)) continue; if(sz(weekMap[ws][k]) >= OVERLAP_ALERT){ hotCW++; hotCls.add(kc); } }
+  }
+  const gaps = list.filter(e => e.noticeStart && e.examStart).map(e => D.idx(e.examStart) - D.idx(e.noticeStart));
+  const scope = `${g}학년${state.cls ? ' '+state.cls+'반' : ''}${state.subject ? ' · '+esc(state.subject) : ''}`;
+  let html = `<div class="cards">
+    <div class="kpi"><div class="k">입력된 수행평가 (${scope})</div><div class="v">${list.length}건</div><div class="s">${new Set(list.map(e=>e.subject)).size}개 과목 · 1회성 ${list.filter(e=>e.evalType!=='multi').length} · 연속 과제 ${list.filter(e=>e.evalType==='multi').length}</div></div>
+    <div class="kpi"><div class="k">한 반 한 주 최대 겹침</div><div class="v" style="color:${best.n>=OVERLAP_ALERT?'var(--warn)':'inherit'}">${best.n}과목</div><div class="s">${best.ws!==null ? esc(`${D.md(D.iso(best.ws))}~${D.md(D.iso(best.ws+4))} 주 · ${best.keys.slice(0,3).map(k=>k+'반').join(', ')}${best.keys.length>3?' 외 '+(best.keys.length-3)+'개 반':''}`) : '자료 없음'}</div></div>
+    <div class="kpi"><div class="k">${OVERLAP_ALERT}과목 이상 겹친 반×주</div><div class="v">${hotCW}</div><div class="s">해당 반 ${hotCls.size}개 · 주말·공휴일 제외</div></div>
+    <div class="kpi"><div class="k">안내 → 실시 평균 간격</div><div class="v">${gaps.length ? avg(gaps).toFixed(1)+'일' : '–'}</div><div class="s">${gaps.length ? `최소 ${Math.min(...gaps)}일 · 최대 ${Math.max(...gaps)}일 (달력 기준)` : '두 기간을 모두 입력한 항목 없음'}</div></div>
+  </div>`;
+
+  const all = entries.filter(e => String(e.grade) === g);
+  const bySub = {}; all.forEach(e => (bySub[e.subject] = bySub[e.subject] || []).push(e));
+  const expected = GRADE_SUBJECTS[g] || [];
+  const missing = expected.filter(s => !bySub[s]);
+  html += `<div class="panel"><h2>${g}학년 입력 현황</h2><p class="desc">입력이 들어온 과목과 아직 없는 과목입니다. 아직 없는 과목은 미입력이거나, 2학기에 점수화 수행평가가 없는 과목일 수 있습니다.</p>
+    <div class="lb" style="font-weight:800;font-size:13.5px;margin-bottom:6px">입력 완료 ${Object.keys(bySub).length}과목</div>
+    <div class="subs" style="margin-bottom:12px">${Object.keys(bySub).sort(ko).map(s => `<span class="in" title="${esc([...new Set(bySub[s].map(e=>e.teacher).filter(Boolean))].join(', ') || '교사명 미입력')}">${esc(s)} ${bySub[s].length}건</span>`).join('') || '<span class="no">아직 없음</span>'}</div>
+    <div class="lb" style="font-weight:800;font-size:13.5px;margin-bottom:6px">아직 입력이 없는 과목 ${missing.length}개</div>
+    <div class="subs">${missing.map(s => `<span class="no">${esc(s)}</span>`).join('') || '<span class="in">모두 입력됨</span>'}</div></div>`;
+
+  const exs = examsOf(g);
+  const sess = [];
+  list.forEach(e => e.sessions.forEach((x,k) => sess.push({ e, k, x, r: examRel(x, g) })));
+  const isNear = r => r && (r.kind === 'in' || r.d <= EXAM_NEAR);
+  const cIn = sess.filter(o => o.r?.kind==='in').length, cB = sess.filter(o => o.r?.kind==='before' && o.r.d <= EXAM_NEAR).length, cA = sess.filter(o => o.r?.kind==='after' && o.r.d <= EXAM_NEAR).length;
+  const exSubs = [...new Set(sess.map(o=>o.e.subject))].sort(ko);
+  let erows = '';
+  for(const sb of exSubs){
+    const L = sess.filter(o => o.e.subject === sb);
+    const bef = L.filter(o => o.r?.kind==='before').map(o=>o.r.d);
+    erows += `<tr><td>${esc(sb)}</td><td class="num">${L.length}</td><td class="num">${L.filter(o=>o.r?.kind==='in').length}</td><td class="num">${L.filter(o=>o.r?.kind==='before'&&o.r.d<=EXAM_NEAR).length}</td><td class="num">${L.filter(o=>o.r?.kind==='after'&&o.r.d<=EXAM_NEAR).length}</td><td class="num">${L.filter(o=>!isNear(o.r)).length}</td><td class="num">${bef.length ? Math.min(...bef) : '–'}</td></tr>`;
+  }
+  const near = sess.filter(o => isNear(o.r)).sort((p,q) => p.x.s.localeCompare(q.x.s) || ko(p.e.subject, q.e.subject));
+  const nrows = near.map(o => `<tr><td>${esc(o.e.subject)}</td><td>${esc(o.e.title)}${o.e.evalType==='multi' ? ` (${o.k+1}차시)` : ''}</td><td>${esc(o.e.grade+'-'+fmtClasses(o.e.classes))}반</td><td>${esc(per(o.x.s,o.x.e))}</td><td>${esc(exTxt(o.r.x))}</td><td>${relHtml(o.r)}</td></tr>`).join('');
+  html += `<div class="panel"><h2>수행평가 실시와 정기시험의 간격</h2>
+    <p class="desc">${g}학년 정기시험: ${exs.map(x => esc(exTxt(x))).join(', ') || '없음'}. 각 실시 기간(연속 과제는 차시별)을 가장 가까운 정기시험과 비교했습니다. 간격은 <b>주말·공휴일·시험일을 뺀 수업일</b> 수이고, ${EXAM_NEAR}수업일 이내를 ‘가까움’으로 봅니다. ‘0수업일 전’은 시험 바로 전 수업일까지 실시했다는 뜻입니다.</p>
+    <div class="cards" style="margin-bottom:12px">
+      <div class="kpi"><div class="k">비교한 실시 기간</div><div class="v">${sess.length}건</div><div class="s">연속 과제는 차시마다 1건</div></div>
+      <div class="kpi"><div class="k">시험 기간과 겹침</div><div class="v" style="color:${cIn?'#4b3591':'inherit'}">${cIn}건</div><div class="s">실시 기간 안에 시험일이 들어감</div></div>
+      <div class="kpi"><div class="k">시험 전 ${EXAM_NEAR}수업일 이내 종료</div><div class="v" style="color:${cB?'var(--warn)':'inherit'}">${cB}건</div><div class="s">시험 준비 기간과 겹칠 수 있음</div></div>
+      <div class="kpi"><div class="k">시험 후 ${EXAM_NEAR}수업일 이내 시작</div><div class="v">${cA}건</div><div class="s">시험 직후 실시</div></div>
+    </div>
+    ${sess.length ? `<div class="scroll" style="margin-bottom:12px"><table class="tbl"><thead><tr><th>과목</th><th class="num">실시 건수</th><th class="num">시험과 겹침</th><th class="num">시험 전 ${EXAM_NEAR}수업일 이내</th><th class="num">시험 후 ${EXAM_NEAR}수업일 이내</th><th class="num">그 외</th><th class="num">시험 전 최소 간격(수업일)</th></tr></thead><tbody>${erows}</tbody></table></div>` : '<div class="empty">실시 기간이 입력된 자료가 없습니다.</div>'}
+    ${near.length ? `<div style="font-weight:800;font-size:13.5px;margin:4px 0 6px">시험과 가깝거나 겹친 실시 ${near.length}건</div><div class="scroll"><table class="tbl"><thead><tr><th>과목</th><th>수행평가</th><th>반</th><th>실시 기간</th><th>정기시험</th><th>관계</th></tr></thead><tbody>${nrows}</tbody></table></div>` : ''}
+  </div>`;
+
+  const subjects = [...new Set(list.map(e=>e.subject))].sort(ko);
+  let srows = '';
+  for(const s of subjects){
+    const L = list.filter(e=>e.subject===s);
+    const gp = L.filter(e=>e.noticeStart && e.examStart).map(e=>D.idx(e.examStart)-D.idx(e.noticeStart));
+    srows += `<tr><td>${esc(s)}</td><td class="num">${L.length}</td><td class="num">${L.filter(e=>e.evalType==='multi').length}</td><td class="num">${gp.length?avg(gp).toFixed(1):'–'}</td><td class="num">${gp.length?Math.min(...gp):'–'}</td><td class="num">${gp.length?Math.max(...gp):'–'}</td><td class="num">${gp.filter(v=>v<=0).length}</td><td class="num">${L.filter(e=>!e.noticeStart && e.examStart).length}</td></tr>`;
+  }
+  html += `<div class="panel"><h2>과목별 안내 시기</h2>
+    <p class="desc">안내 시작일부터 실시 시작일(연속 과제는 1차시 시작일)까지의 간격(달력 일수)입니다. ‘당일 이하’는 안내 당일이나 그 전에 실시가 시작된 건, ‘안내 미입력’은 실시만 입력된 건입니다.</p>
+    ${subjects.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>과목</th><th class="num">건수</th><th class="num">연속 과제</th><th class="num">평균 간격</th><th class="num">최소</th><th class="num">최대</th><th class="num">당일 이하</th><th class="num">안내 미입력</th></tr></thead><tbody>${srows}</tbody></table></div>` : '<div class="empty">자료가 없습니다.</div>'}</div>`;
+
+  const nList = list.filter(e => e.noticeStart || (e.methods&&e.methods.length));
+  const pctCell = (arr, key) => { if(!arr.length) return '<td class="num">–</td>'; const p = Math.round(arr.filter(e=>(e.methods||[]).includes(key)).length/arr.length*100); return `<td class="num"><span class="pct">${p}%</span><i class="pbar" style="width:${Math.round(p*.4)}px"></i></td>`; };
+  let mrows = `<tr><td><b>전체</b></td><td class="num">${nList.length}</td>${METHODS.map(k=>pctCell(nList,k)).join('')}</tr>`;
+  for(const s of subjects){ const L = nList.filter(e=>e.subject===s); if(L.length) mrows += `<tr><td>${esc(s)}</td><td class="num">${L.length}</td>${METHODS.map(k=>pctCell(L,k)).join('')}</tr>`; }
+  html += `<div class="panel"><h2>안내 방법</h2><p class="desc">안내 정보가 입력된 건 중 각 방법을 고른 비율입니다. 한 건에 여러 방법을 고를 수 있어 합이 100%를 넘을 수 있습니다.</p>${nList.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>과목</th><th class="num">건수</th>${METHODS.map(k=>`<th class="num">${esc(k)}</th>`).join('')}</tr></thead><tbody>${mrows}</tbody></table></div>` : '<div class="empty">자료가 없습니다.</div>'}</div>`;
+  $('#v-ana').innerHTML = html;
+}
+
+/* ---------- 목록 ---------- */
+function listRows(){
+  const q = state.q.trim();
+  return entries.filter(e => passEntry(e)).filter(e => {
+    if(state.type==='n' && !e.noticeStart) return false;
+    if(state.type==='x' && !e.sessions.length) return false;
+    return !q || (e.title+' '+(e.teacher||'')+' '+e.subject).includes(q);
+  }).sort((a,b) => (a.examStart||a.noticeStart||'').localeCompare(b.examStart||b.noticeStart||'') || ko(a.subject, b.subject));
+}
+const dash = '<span style="color:var(--sub)">–</span>';
+function renderList(){
+  const L = listRows();
+  $('#listTbl').innerHTML = `<thead><tr><th>과목</th><th>학년·반</th><th>수행평가명</th><th>유형</th><th>안내</th><th>실시</th><th class="num">간격</th><th>교사</th><th></th></tr></thead><tbody>` +
+    (L.length ? L.map(e => {
+      const gap = e.noticeStart && e.examStart ? (D.idx(e.examStart)-D.idx(e.noticeStart))+'일' : '–';
+      return `<tr><td>${esc(e.subject)}</td><td>${esc(clsLabel(e))}</td><td>${esc(e.title)}${isMine(e)?' <span class="tag x" style="font-size:11px">내 입력</span>':''}</td><td>${esc(typeLabel(e))}</td><td>${esc(per(e.noticeStart,e.noticeEnd))||dash}</td><td>${esc(sessText(e))||dash}</td><td class="num">${gap}</td><td>${esc(e.teacher||'')}</td><td style="white-space:nowrap"><button class="btn sm" data-edit="${esc(e.id)}">수정</button> <button class="btn sm" data-dup="${esc(e.id)}">복제</button></td></tr>`;
+    }).join('') : `<tr><td colspan="9" class="empty">조건에 맞는 항목이 없습니다.</td></tr>`) + '</tbody>';
+}
+function downloadCsv(){
+  const head = ['과목','학년','반','수행평가명','유형','차시 수','안내 시작','안내 종료','실시 시작','실시 종료','차시별 실시 일정','안내→실시(일)','안내 방법','교사','메모','등록','수정'];
+  const q = v => '"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines = [head.map(q).join(',')].concat(listRows().map(e => [e.subject,e.grade,e.classes.join(' '),e.title,e.evalType==='multi'?'연속 과제':'1회성',e.sessions.length,e.noticeStart,e.noticeEnd||e.noticeStart,e.examStart,e.examEnd||e.examStart,
+    e.sessions.map((x,k)=>(e.evalType==='multi'?(k+1)+'차시 ':'')+x.s+(x.e!==x.s?'~'+x.e:'')).join(' / '),
+    (e.noticeStart&&e.examStart)?D.idx(e.examStart)-D.idx(e.noticeStart):'',(e.methods||[]).join('/'),e.teacher,e.memo,(e.createdAt||'').slice(0,10),(e.updatedAt||'').slice(0,10)].map(q).join(',')));
+  try{
+    const blob = new Blob(['\ufeff'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `수행평가_현황_${state.grade}학년_${todayIso}.csv`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  }catch(err){ toast('이 화면에서는 내려받기가 막혀 있습니다. 구글 시트에서 내려받아 주세요.'); }
+}
+
+/* ---------- 내 입력 ---------- */
+function renderMine(){
+  const mine = entries.filter(isMine).sort((a,b) => a.grade - b.grade || ko(a.subject,b.subject) || (a.examStart||a.noticeStart||'').localeCompare(b.examStart||b.noticeStart||''));
+  $('#v-mine').innerHTML = `<div class="panel"><h2>내가 입력한 수행평가 ${mine.length}건</h2>
+    <p class="desc">이 기기에서 입력한 항목입니다. 빠진 수행평가가 없는지 확인하고, 고칠 것은 바로 수정하세요. 다른 기기에서 입력한 항목은 [전체 목록]에서 찾을 수 있습니다.</p>
+    ${mine.map(e => entryCard(e, `<span class="tag x">${e.grade}학년</span>`)).join('') || '<div class="empty">아직 이 기기에서 입력한 수행평가가 없습니다.</div>'}
+    <button class="btn primary big" data-new style="margin-top:6px">+ 수행평가 입력</button></div>`;
+}
+
+/* ---------- 입력 폼 ---------- */
+function pillGroup(el, opts, name, multi, selected){
+  el.innerHTML = opts.map(o => { const on = selected.includes(String(o.v)); return `<label class="${on?'on':''}"><input type="${multi?'checkbox':'radio'}" name="${name}" value="${esc(o.v)}" ${on?'checked':''}>${esc(o.t)}</label>`; }).join('');
+}
+function renderClassPills(sel = []){
+  const g = $('#iGrade input:checked')?.value;
+  if(!g){ $('#iClasses').innerHTML = '<span class="hint">학년을 먼저 고르세요</span>'; return; }
+  pillGroup($('#iClasses'), Array.from({length: CLASS_COUNT[g]}, (_,k) => ({ v:k+1, t:(k+1)+'반' })), 'cls', true, sel.map(String));
+  $('#iClasses').insertAdjacentHTML('beforeend', '<button type="button" class="btn sm" id="allCls" style="border-radius:999px;min-height:38px">전체 선택</button>');
+}
+function datePreview(s, e){
+  if(!s && !e) return '';
+  if(!s) return '<span class="pv bad">시작일을 입력하세요.</span>';
+  const e2 = e || s;
+  if(s < RANGE_START || s > RANGE_END || e2 < RANGE_START || e2 > RANGE_END) return '<span class="pv bad">2026. 8. 12. ~ 12. 31. 밖의 날짜입니다. 연도를 확인해 주세요.</span>';
+  if(e2 < s) return '<span class="pv bad">종료일이 시작일보다 빠릅니다.</span>';
+  let n = 0; for(let i = D.idx(s); i <= D.idx(e2); i++) if(isSchoolDay(i)) n++;
+  return `<span class="pv ok">${wdTxt(s)}${e2!==s ? ' ~ '+wdTxt(e2) : ''} · 수업일 ${n}일</span>`;
+}
+function updatePreviews(){
+  $('#pvN').innerHTML = datePreview($('#iNs').value, $('#iNe').value);
+  $$('#sessBox .sess').forEach(r => { r.querySelector('.pvw').innerHTML = datePreview(r.querySelector('.ss').value, r.querySelector('.se').value); });
+}
+function renderSessions(list, type){
+  const multi = type === 'multi';
+  list = list.filter(Boolean);
+  if(multi){ if(!list.some(x=>x.s) && pendingDate) list = [{s:pendingDate,e:''}]; while(list.length < 2) list.push({s:'',e:''}); }
+  else { const f = list.find(x=>x.s) || list[0] || {s:pendingDate,e:''}; list = [f]; }
+  pendingDate = '';
+  $('#multiNote').style.display = multi ? '' : 'none';
+  $('#sessBox').innerHTML = list.map((x,k) => `<div class="sess">
+    <div class="sl">${multi ? `${k+1}차시${list.length>2 ? ` <button type="button" class="rm" data-rm="${k}">이 차시 삭제</button>` : ''}` : '실시 기간'}</div>
+    <div class="row2">
+      <div class="fg"><label>시작일 <span class="hint">가장 먼저 실시한 반</span></label><input type="date" class="ss" value="${esc(x.s||'')}" min="${RANGE_START}" max="${RANGE_END}"></div>
+      <div class="fg"><label>종료일 <span class="hint">가장 늦게 끝낸 반 · 하루면 비움</span></label><input type="date" class="se" value="${esc(x.e && x.e!==x.s ? x.e : '')}" min="${RANGE_START}" max="${RANGE_END}"></div>
+    </div><div class="pvw"></div></div>`).join('');
+  $('#addSess').style.display = multi ? '' : 'none';
+  updatePreviews();
+}
+const readSessRaw = () => $$('#sessBox .sess').map(r => ({ s: r.querySelector('.ss').value, e: r.querySelector('.se').value }));
+function setSubject(subject){
+  const isEtc = subject && !SUBJECTS.includes(subject);
+  $('#iSubject').innerHTML = '<option value="">선택</option>' + SUBJECTS.map(s=>`<option ${s===subject?'selected':''}>${esc(s)}</option>`).join('') + `<option value="__etc" ${isEtc?'selected':''}>기타(직접 입력)</option>`;
+  $('#iSubjectEtc').style.display = isEtc ? '' : 'none'; $('#iSubjectEtc').value = isEtc ? subject : '';
+}
+function openForm(entry, opts = {}){
+  editing = entry || null;
+  const prof = prefs.profile, src = entry || opts.copy || null;
+  $('#mTitle').textContent = entry ? '수행평가 수정' : '수행평가 입력';
+  $('#btnDel').style.display = entry ? '' : 'none';
+  delete $('#btnDel').dataset.arm; $('#btnDel').textContent = '삭제'; save._ok = null;
+  $('#pinLabel').textContent = entry ? '입력할 때 정한 비밀번호 (숫자 4자리) *' : '수정·삭제용 비밀번호 (숫자 4자리) *';
+  const grade = String(src?.grade || state.grade);
+  setSubject(src?.subject || prof.subject || '');
+  $('#iTeacher').value = src?.teacher ?? prof.teacher ?? '';
+  pillGroup($('#iGrade'), ['1','2','3'].map(v=>({v, t:v+'학년'})), 'grade', false, [grade]);
+  renderClassPills(src?.classes || prof.classesByGrade[grade] || []);
+  const keepDetail = entry || opts.mode === 'dup';
+  $('#iTitle').value = keepDetail ? (src.title || '') : '';
+  pillGroup($('#iType'), ETYPES, 'etype', false, keepDetail ? [src.evalType] : []);
+  pillGroup($('#iMethods'), METHODS.map(v=>({v,t:v})), 'methods', true, keepDetail ? (src.methods || []) : []);
+  $('#iNs').value = entry?.noticeStart || ''; $('#iNe').value = (entry?.noticeEnd && entry.noticeEnd !== entry.noticeStart) ? entry.noticeEnd : '';
+  for(const id of ['#iNs','#iNe']){ $(id).min = RANGE_START; $(id).max = RANGE_END; }
+  pendingDate = opts.presetDate || '';
+  if(entry) renderSessions(entry.sessions.map(x=>({...x})), entry.evalType);
+  else if(opts.mode === 'dup' && src.evalType) renderSessions([], src.evalType);
+  else { $('#sessBox').innerHTML = '<div class="hint" style="margin:0">위 2번에서 수행평가 유형을 먼저 고르면 날짜 칸이 나옵니다.</div>'; $('#addSess').style.display = 'none'; $('#multiNote').style.display = 'none'; }
+  $('#iMemo').value = entry?.memo || '';
+  $('#iPin').value = prefs.rememberPin && prefs.pin ? prefs.pin : '';
+  $('#iRemember').checked = prefs.rememberPin !== false;
+  $('#prefillNote').textContent = !entry && !opts.copy && (prof.subject || prof.teacher) ? '지난번 입력한 과목·반을 미리 채웠습니다' : (opts.mode === 'dup' ? '복제한 정보입니다. 날짜를 새로 입력하세요' : (opts.mode === 'cont' ? '같은 과목·반으로 이어서 입력합니다' : ''));
+  $('#mErr').textContent = '';
+  updatePreviews();
+  $('#drawer').classList.remove('on');
+  $('#modal').classList.add('on'); $('#scrim').classList.add('on'); $('#modal').scrollTop = 0;
+}
+function readForm(){
+  const v = s => $(s).value.trim();
+  const checked = n => $$(`input[name="${n}"]:checked`).map(i=>i.value);
+  let subject = v('#iSubject'); if(subject === '__etc') subject = v('#iSubjectEtc');
+  const grade = checked('grade')[0], classes = checked('cls').map(Number), title = v('#iTitle'), etype = checked('etype')[0], pin = v('#iPin');
+  let ns = v('#iNs'), ne = v('#iNe') || ns; if(!ns) ne = '';
+  const err = [];
+  if(!subject) err.push('과목을 고르세요.');
+  if(!grade) err.push('학년을 고르세요.');
+  if(!classes.length) err.push('반을 하나 이상 고르세요.');
+  if(!title) err.push('수행평가명을 적어 주세요.');
+  if(!etype) err.push('수행평가 유형을 고르세요.');
+  const sessions = []; let filled = 0;
+  readSessRaw().forEach((x,k) => {
+    const nm = etype==='multi' ? `${k+1}차시 ` : '실시 ';
+    if(!x.s && !x.e) return;
+    filled++;
+    if(!x.s){ err.push(nm+'시작일을 입력하세요.'); return; }
+    const e2 = x.e || x.s;
+    if(e2 < x.s){ err.push(nm+'종료일이 시작일보다 빠릅니다.'); return; }
+    if(x.s < RANGE_START || x.s > RANGE_END || e2 < RANGE_START || e2 > RANGE_END){ err.push(nm+'날짜가 2026. 8. 12. ~ 12. 31. 밖입니다. 연도를 확인해 주세요.'); return; }
+    sessions.push({ s:x.s, e:e2 });
+  });
+  sessions.sort((a,b) => a.s.localeCompare(b.s) || a.e.localeCompare(b.e));
+  if(etype==='multi' && filled === 1) err.push('연속 과제는 차시 일정을 2개 이상 입력하세요. 아직 모르면 실시 일정을 모두 비워 두세요.');
+  if(!ns && !sessions.length && !filled) err.push('안내 기간이나 실시 기간 중 하나는 입력해야 합니다.');
+  if(!ns && v('#iNe')) err.push('안내 시작일을 입력하세요.');
+  if(ns && ne < ns) err.push('안내 종료일이 시작일보다 빠릅니다.');
+  if(ns && (ns < RANGE_START || ne > RANGE_END)) err.push('안내 날짜가 2026. 8. 12. ~ 12. 31. 밖입니다. 연도를 확인해 주세요.');
+  if(!/^\d{4}$/.test(pin)) err.push('비밀번호는 숫자 4자리입니다.');
+  const xs = sessions.length ? sessions[0].s : '', xe = sessions.reduce((m,x)=>x.e>m?x.e:m, '');
+  return { err, pin, entry: { subject, grade:+grade, classes, title, teacher:v('#iTeacher'), noticeStart:ns, noticeEnd:ne, examStart:xs, examEnd:xe,
+    evalType: etype, sessions, methods: checked('methods'), memo: v('#iMemo') } };
+}
+async function save(){
+  const { err, pin, entry } = readForm();
+  if(err.length){ $('#mErr').innerHTML = err.map(esc).join('<br>'); $('#mErr').scrollIntoView({block:'nearest'}); return; }
+  const warnKey = entry.noticeStart+'|'+entry.examStart;
+  if(entry.noticeStart && entry.examStart && entry.examStart < entry.noticeStart && save._ok !== warnKey){
+    save._ok = warnKey; $('#mErr').textContent = '실시 시작일이 안내 시작일보다 빠릅니다. 맞다면 저장을 한 번 더 누르세요.'; return;
+  }
+  const btn = $('#btnSave'); btn.disabled = true; btn.textContent = '저장 중…';
+  try{
+    const res = await apiPost(editing ? { action:'update', id: editing.id, pin, entry } : { action:'create', pin, entry });
+    if(!res.ok){ $('#mErr').textContent = res.error || '저장하지 못했습니다.'; return; }
+    if(!editing && res.id) prefs.myIds.push(String(res.id));
+    prefs.profile.subject = entry.subject; prefs.profile.teacher = entry.teacher; prefs.profile.classesByGrade[entry.grade] = entry.classes;
+    if($('#iRemember').checked){ prefs.rememberPin = true; prefs.pin = pin; } else { prefs.rememberPin = false; delete prefs.pin; }
+    state.grade = String(entry.grade); state.cls = ''; prefs.grade = state.grade;
+    const jm = +((entry.examStart || entry.noticeStart).slice(5,7)); if(jm >= 8) state.month = jm;
+    savePrefs();
+    lastSaved = { ...entry };
+    const wasEdit = !!editing;
+    closeAll();
+    toast(wasEdit ? '수정했습니다.' : '저장했습니다. 모두의 달력에 반영됩니다.', !wasEdit);
+    await load();
+  }catch(e){ $('#mErr').textContent = '네트워크 오류로 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }
+  finally{ btn.disabled = false; btn.textContent = '저장'; }
+}
+async function del(){
+  const pin = $('#iPin').value.trim();
+  if(!/^\d{4}$/.test(pin)){ $('#mErr').textContent = '삭제하려면 입력할 때 정한 비밀번호를 적어 주세요.'; return; }
+  const b = $('#btnDel');
+  if(!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = '한 번 더 누르면 삭제'; return; }
+  try{
+    const res = await apiPost({ action:'delete', id: editing.id, pin });
+    if(!res.ok){ $('#mErr').textContent = res.error || '삭제하지 못했습니다.'; delete b.dataset.arm; b.textContent = '삭제'; return; }
+    prefs.myIds = prefs.myIds.filter(x => x !== String(editing.id)); savePrefs();
+    closeAll(); toast('삭제했습니다.'); await load();
+  }catch(e){ $('#mErr').textContent = '네트워크 오류로 삭제하지 못했습니다.'; }
+}
+function closeAll(){ $('#modal').classList.remove('on'); $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); }
+
+/* ---------- 화면 전환 ---------- */
+function render(){
+  for(const t of ['cal','mx','ana','list','mine']) $('#v-'+t).style.display = state.tab===t ? '' : 'none';
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab===state.tab));
+  const gradeView = state.tab !== 'mine';
+  $('#grades').style.display = gradeView ? '' : 'none';
+  $('#cpills').style.display = gradeView ? '' : 'none';
+  $('#filters').style.display = gradeView ? '' : 'none';
+  $('#fType').style.display = ['cal','list'].includes(state.tab) ? '' : 'none';
+  $('#legend').style.display = state.tab === 'cal' ? '' : 'none';
+  $('#mineCnt').textContent = entries.filter(isMine).length;
+  ({ cal:renderCal, mx:renderMatrix, ana:renderAna, list:renderList, mine:renderMine })[state.tab]();
+}
+async function load(){
+  $('#countInfo').textContent = '불러오는 중…';
+  try{
+    const raw = await apiList();
+    entries = raw.map(e => ({ ...e, grade:+e.grade, classes: (Array.isArray(e.classes) ? e.classes : String(e.classes).split(/[ ,|]+/)).filter(Boolean).map(Number),
+      methods: Array.isArray(e.methods) ? e.methods : (e.methods ? String(e.methods).split('|') : []),
+      evalType: e.evalType === 'multi' ? 'multi' : 'once',
+      sessions: (Array.isArray(e.sessions) ? e.sessions : (e.sessions ? String(e.sessions).split('|').map(p => { const [a,b] = p.split('~'); return { s:a, e:b||a }; })
+        : (e.examStart ? [{ s:e.examStart, e:e.examEnd||e.examStart }] : []))).filter(x => x && x.s).map(x => ({ s:x.s, e:x.e||x.s })) }));
+    buildLoad(); renderGrades(); renderFilters(); render();
+    const upd = entries.reduce((m,e) => (e.updatedAt||'') > m ? e.updatedAt : m, '');
+    $('#countInfo').textContent = `등록 ${entries.length}건${upd ? ' · 마지막 입력 '+D.md(upd.slice(0,10)) : ''}`;
+  }catch(err){
+    if(err.code === 'key'){
+      $('#countInfo').textContent = '접속 코드 필요';
+      for(const t of ['cal','mx','ana','list']) $('#v-'+t).style.display = 'none';
+      $('#grades').style.display = $('#cpills').style.display = $('#filters').style.display = $('#tabs').style.display = 'none';
+      $('#v-mine').style.display = '';
+      $('#v-mine').innerHTML = '<div class="keybox"><h2 style="margin:0 0 8px">학교 메신저로 받은 링크로 접속해 주세요</h2><p style="color:var(--sub);margin:0">이 캘린더는 내부 공유용이라 접속 코드가 들어 있는 링크로만 열립니다. 메신저의 링크를 다시 눌러 주세요.</p></div>';
+      return;
+    }
+    $('#countInfo').textContent = '불러오기 실패 — 새로고침을 눌러 주세요';
+    toast('자료를 불러오지 못했습니다.');
+  }
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  if(t.closest('[data-close]') || t === $('#scrim')){ closeAll(); return; }
+  const tab = t.closest('#tabs button'); if(tab){ state.tab = tab.dataset.tab; prefs.tab = state.tab; savePrefs(); render(); return; }
+  const gb = t.closest('#grades button'); if(gb){ state.grade = gb.dataset.g; state.cls = ''; state.subject = ''; prefs.grade = state.grade; savePrefs(); renderGrades(); renderFilters(); render(); return; }
+  const cb = t.closest('#cpills button'); if(cb){ state.cls = cb.dataset.c; renderFilters(); render(); return; }
+  const mb = t.closest('.months button'); if(mb){ state.month = +mb.dataset.m; render(); return; }
+  const ub = t.closest('#mxUnit button'); if(ub){ state.mxUnit = ub.dataset.u; prefs.mxUnit = state.mxUnit; savePrefs(); renderMatrix(); return; }
+  if(t.closest('#modal')){
+    if(t.id === 'addSess'){ const l = readSessRaw(); l.push({s:'',e:''}); renderSessions(l, 'multi'); return; }
+    const rm = t.closest('[data-rm]'); if(rm){ const l = readSessRaw(); l.splice(+rm.dataset.rm, 1); renderSessions(l, 'multi'); return; }
+    if(t.id === 'allCls'){ const boxes = $$('#iClasses input'); const all = boxes.every(b=>b.checked); boxes.forEach(b=>{ b.checked = !all; b.parentElement.classList.toggle('on', !all); }); return; }
+    return;
+  }
+  const wk = t.closest('[data-week]'); if(wk){ openWeek(+wk.dataset.week, wk.dataset.c); return; }
+  const day = t.closest('[data-day]'); if(day){ openDay(+day.dataset.day, day.dataset.c); return; }
+  const ed = t.closest('[data-edit]'); if(ed){ const e = entries.find(x=>String(x.id)===ed.dataset.edit); if(e) openForm(e); return; }
+  const dp = t.closest('[data-dup]'); if(dp){ const e = entries.find(x=>String(x.id)===dp.dataset.dup); if(e) openForm(null, { copy:e, mode:'dup' }); return; }
+  const ao = t.closest('[data-add-on]'); if(ao){ openForm(null, { presetDate: ao.dataset.addOn }); return; }
+  if(t.closest('[data-new]')){ openForm(null); return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if(t.matches('.pills input')){
+    if(t.type === 'radio') t.closest('.pills').querySelectorAll('label').forEach(l => l.classList.toggle('on', l.contains(t)));
+    else t.parentElement.classList.toggle('on', t.checked);
+    if(t.name === 'grade') renderClassPills(editing ? [] : (prefs.profile.classesByGrade[t.value] || []));
+    if(t.name === 'etype') renderSessions($('#sessBox .sess') ? readSessRaw() : [], t.value);
+  }
+  if(t.id === 'iSubject') $('#iSubjectEtc').style.display = t.value === '__etc' ? '' : 'none';
+});
+document.addEventListener('input', ev => { if(ev.target.matches('#modal input[type=date]')) updatePreviews(); });
+$('#fSubject').onchange = e => { state.subject = e.target.value; render(); };
+$('#fType').onchange = e => { state.type = e.target.value; render(); };
+$('#q').oninput = e => { state.q = e.target.value; renderList(); };
+$('#btnAdd').onclick = () => openForm(null);
+$('#fab').onclick = () => openForm(null);
+$('#btnSave').onclick = save;
+$('#btnDel').onclick = del;
+$('#btnRefresh').onclick = load;
+$('#btnCsv').onclick = downloadCsv;
+$('#snackBtn').onclick = () => { $('#snack').classList.remove('on'); if(lastSaved) openForm(null, { copy: { subject:lastSaved.subject, teacher:lastSaved.teacher, grade:lastSaved.grade, classes:lastSaved.classes }, mode:'cont' }); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && !$('#modal').classList.contains('on')) load(); });
+
+/* ---------- 데모 데이터 ---------- */
+function sampleData(){
+  const mk = (subject, grade, classes, title, ns, ne, xs, xe, methods, teacher, extra) => {
+    const sessions = extra || (xs ? [{ s:xs, e:xe||xs }] : []);
+    return { id:'s'+Math.random().toString(36).slice(2,9), subject, grade, classes, title, evalType: extra ? 'multi' : 'once', sessions,
+      noticeStart:ns, noticeEnd:ne||ns, examStart: sessions[0]?.s || '', examEnd: sessions.reduce((m,x)=>x.e>m?x.e:m,''), methods, teacher:teacher||'', memo:'', createdAt:'2026-12-21', updatedAt:'2026-12-21', pin:'0000' }; };
+  const r = (a,b) => Array.from({length:b-a+1},(_,k)=>a+k);
+  return [
+    mk('역사',3,r(6,14),'역사신문 만들기','2026-09-01','','','',['수업 중 구두 안내','안내 자료·학습지 배부','PPT 등 화면 제시'],'',[{s:'2026-10-12',e:'2026-10-14'},{s:'2026-10-19',e:'2026-10-21'},{s:'2026-11-02',e:'2026-11-04'}]),
+    mk('국어',3,r(1,14),'주장하는 글쓰기','2026-10-05','','2026-10-14','2026-10-21',['수업 중 구두 안내','안내 자료·학습지 배부']),
+    mk('과학',3,r(1,14),'탐구 보고서','2026-10-08','','','',['수업 중 구두 안내'],'',[{s:'2026-10-15',e:'2026-10-16'},{s:'2026-10-22',e:'2026-10-23'}]),
+    mk('영어',3,r(1,14),'영어 말하기','2026-10-12','','2026-10-19','2026-10-23',['온라인 플랫폼 게시','수업 중 구두 안내']),
+    mk('수학',3,r(1,7),'수학 서술형 과제','2026-10-13','','2026-10-14','',['수업 중 구두 안내']),
+    mk('음악',3,r(1,14),'가창 실기','','','2026-10-19','2026-10-30',[]),
+    mk('미술',2,r(1,15),'정물 수채화','2026-09-07','','2026-09-14','2026-09-25',['PPT 등 화면 제시']),
+    mk('체육',2,r(1,15),'배드민턴 실기','2026-09-08','','2026-09-15','2026-09-23',['수업 중 구두 안내']),
+    mk('국어',2,r(1,15),'독서 감상문','2026-09-10','','2026-09-21','2026-09-23',['안내 자료·학습지 배부']),
+    mk('과학',1,r(1,14),'실험 보고서','2026-11-02','','2026-11-09','2026-11-13',['수업 중 구두 안내','안내 자료·학습지 배부']),
+    mk('사회',1,r(1,14),'지도 만들기','2026-11-04','','2026-11-10','2026-11-12',['PPT 등 화면 제시']),
+    mk('기술·가정',1,r(1,14),'생활 소품 만들기','2026-11-05','','2026-11-09','2026-11-20',['수업 중 구두 안내']),
+    mk('정보',2,r(1,15),'프로그래밍 과제','2026-11-16','','','',['온라인 플랫폼 게시'],'',[{s:'2026-11-30',e:'2026-12-02'},{s:'2026-12-07',e:'2026-12-09'}]),
+    mk('도덕',3,r(1,14),'토론 활동','','','2026-11-23','2026-11-27',[])
+  ];
+}
+
+/* ---------- 시작 ---------- */
+$('#schoolName').textContent = SCHOOL;
+if(DEMO) $('#demoBanner').style.display = '';
+if(DEADLINE){ $('#deadlineBanner').style.display = ''; $('#deadlineBanner').textContent = '입력 기한: ' + DEADLINE; }
+{ const m = +todayIso.slice(5,7); state.month = todayIso >= RANGE_START && todayIso <= RANGE_END ? m : 8; }
+render();
+load();
+}
+</script>
+</body>
+</html>
